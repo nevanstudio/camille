@@ -366,22 +366,64 @@
        Hero Section — Chapter I: The Prelude
        ========================================================================== */
     .hero-section {
-      min-height: calc(90vh - 70px);
+      min-height: min(82svh, 760px);
       display: flex;
       align-items: center;
-      padding: clamp(48px, 9vw, 100px) 0 clamp(40px, 6vw, 70px);
+      padding: clamp(52px, 8vh, 84px) 0;
       position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: var(--bg-dark);
+    }
+
+    .hero-poster,
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-poster {
+      background-image: url("./camille/videos/rose-landscape-poster.jpg");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-video {
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(8, 6, 7, 0.82) 0%, rgba(8, 6, 7, 0.58) 46%, rgba(8, 6, 7, 0.18) 100%),
+        linear-gradient(0deg, rgba(8, 6, 7, 0.36), rgba(8, 6, 7, 0.12));
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: clamp(32px, 5vw, 64px);
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
       align-items: center;
+      position: relative;
+      z-index: 2;
     }
 
     .hero-content {
       position: relative;
+      max-width: 720px;
     }
 
     .hero-badge {
@@ -405,9 +447,10 @@
       font-size: clamp(46px, 8.5vw, 98px);
       font-weight: 600;
       line-height: 1.02;
-      letter-spacing: -0.04em;
+      letter-spacing: 0;
       margin-bottom: 24px;
       color: #fff;
+      text-shadow: 0 3px 30px rgba(0, 0, 0, 0.62);
     }
 
     .hero-title em {
@@ -1895,6 +1938,19 @@
     }
 
     @media (max-width: 680px) {
+      .hero-section {
+        min-height: min(76svh, 660px);
+        padding: 58px 0 52px;
+      }
+
+      .hero-poster {
+        background-image: url("./camille/videos/rose-portrait-poster.jpg");
+      }
+
+      .hero-section::before {
+        background: linear-gradient(0deg, rgba(8, 6, 7, 0.78), rgba(8, 6, 7, 0.28));
+      }
+
       .nav-links {
         display: none; /* Keep top clean on small screens; player and jump links take over */
       }
@@ -1960,6 +2016,12 @@
         opacity: 1 !important;
         transform: none !important;
       }
+      .hero-video {
+        display: none !important;
+      }
+      .hero-section::before {
+        background: rgba(8, 6, 7, 0.48);
+      }
     }
   </style>
 </head>
@@ -1972,8 +2034,6 @@
   <!-- Audio Element — loop ensures it repeats automatically -->
   <audio id="bgAudio" loop preload="auto">
     <source src="./Give Me Your Forever.mp3" type="audio/mpeg">
-    <source src="Give Me Your Forever.mp3" type="audio/mpeg">
-    <source src="https://raw.githubusercontent.com/nevanstudio/camille/main/Give%20Me%20Your%20Forever.mp3" type="audio/mpeg">
   </audio>
 
   <!-- ==========================================================================
@@ -2035,8 +2095,15 @@
   <main>
 
     <!-- CHAPTER I: THE PRELUDE (Hero Section) -->
-    <section class="hero-section wrap reveal" id="hero">
-      <div class="hero-grid">
+    <section class="hero-section reveal" id="hero">
+      <div class="hero-media" aria-hidden="true">
+        <div class="hero-poster"></div>
+        <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="./camille/videos/rose-landscape-poster.jpg">
+          <source src="./camille/videos/rose-landscape-silent.mp4" type="video/mp4" media="(min-width: 681px)">
+          <source src="./camille/videos/rose-portrait-silent.mp4" type="video/mp4" media="(max-width: 680px)">
+        </video>
+      </div>
+      <div class="hero-grid wrap">
         <div class="hero-content">
           <div class="hero-badge">The Girl's Personality</div>
           <h1 class="hero-title">
@@ -2057,26 +2124,6 @@
             </a>
           </div>
         </div>
-
-        <div class="hero-visual">
-          <div class="hero-portrait-frame">
-            <img src="./camille/IMG-20260228-WA0131.jpg" 
-                 alt="Camille captivating eyes" 
-                 loading="eager"
-                 onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/nevanstudio/camille/main/camille/IMG-20260228-WA0131.jpg';">
-            <div class="portrait-badge-overlay">
-              <div class="badge-info">
-                <h4>Camille</h4>
-                <p>Those eyes that speak louder than words</p>
-              </div>
-              <span class="badge-tag">Portrait</span>
-            </div>
-          </div>
-          <div class="hero-floating-note">
-            <span class="note-icon">✦</span>
-            <span>You're one in a million. No in a Billion.</span>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -2095,8 +2142,7 @@
         <div class="story-image-wrap" data-img-idx="0">
           <img src="./camille/IMG-20260228-WA0131.jpg" 
                alt="Camille deep brown eyes" 
-               loading="lazy"
-               onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/nevanstudio/camille/main/camille/IMG-20260228-WA0131.jpg';">
+                 loading="lazy">
           <div class="image-zoom-indicator">⚲</div>
         </div>
         <div class="story-copy">
@@ -2114,8 +2160,7 @@
         <div class="story-image-wrap" data-img-idx="2">
           <img src="./camille/IMG-20260427-WA0027.jpg" 
                alt="Camille radiant smile" 
-               loading="lazy"
-               onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/nevanstudio/camille/main/camille/IMG-20260427-WA0027.jpg';">
+               loading="lazy">
           <div class="image-zoom-indicator">⚲</div>
         </div>
         <div class="story-copy">
@@ -2135,8 +2180,7 @@
           <div class="spotlight-media" data-img-idx="1">
             <img src="./camille/IMG-20260228-WA0134.jpg" 
                  alt="Camille quiet elegance" 
-                 loading="lazy"
-                 onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/nevanstudio/camille/main/camille/IMG-20260228-WA0134.jpg';">
+                 loading="lazy">
             <div class="image-zoom-indicator">⚲</div>
           </div>
           <div class="spotlight-body">
@@ -2152,8 +2196,7 @@
           <div class="spotlight-media" data-img-idx="3">
             <img src="./camille/IMG-20260328-WA0123.jpg" 
                  alt="Camille radiant golden light" 
-                 loading="lazy"
-                 onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/nevanstudio/camille/main/camille/IMG-20260427-WA0027.jpg';">
+                 loading="lazy">
             <div class="image-zoom-indicator">⚲</div>
           </div>
           <div class="spotlight-body">
@@ -2667,12 +2710,22 @@
     /* --------------------------------------------------------------------------
        Dynamic Asset Resolver
        -------------------------------------------------------------------------- */
-    function resolveImgPath(filename) {
-      return `./camille/${filename}`;
-    }
+    const PHOTO_ASSETS = {
+      "IMG-20260228-WA0131.jpg": "./camille/IMG-20260228-WA0131.jpg",
+      "IMG-20260228-WA0134.jpg": "./camille/IMG-20260228-WA0134.jpg",
+      "IMG-20260328-WA0123.jpg": "./camille/IMG-20260328-WA0123.jpg",
+      "IMG-20260427-WA0027.jpg": "./camille/IMG-20260427-WA0027.jpg",
+      "IMG-20260427-WA0089.jpg": "./camille/IMG-20260427-WA0089.jpg",
+      "IMG-20260706-WA0026.jpg": "./camille/IMG-20260706-WA0026.jpg",
+      "IMG-20261011-WA0042.jpg": "./camille/IMG-20261011-WA0042.jpg",
+      "IMG-20261011-WA0077.jpg": "./camille/IMG-20261011-WA0077.jpg",
+      "IMG-20261026-WA0056.jpg": "./camille/IMG-20261026-WA0056.jpg",
+      "IMG-20261026-WA0068.jpg": "./camille/IMG-20261026-WA0068.jpg",
+      "IMG-20261113-WA0076.jpg": "./camille/IMG-20261113-WA0076.jpg"
+    };
 
-    function resolveRemoteFallback(filename) {
-      return `https://raw.githubusercontent.com/nevanstudio/camille/main/camille/${filename}`;
+    function resolveImgPath(filename) {
+      return PHOTO_ASSETS[filename] || "";
     }
 
     /* --------------------------------------------------------------------------
@@ -2795,10 +2848,10 @@
         card.innerHTML = `
           <div class="gallery-card-inner">
             <div class="card-front">
-              <img src="${resolveImgPath(photo.file)}" 
-                   alt="${photo.title}" 
-                   loading="lazy"
-                   onerror="this.onerror=null;this.src='${resolveRemoteFallback(photo.file)}';">
+            <img src="${resolveImgPath(photo.file)}" 
+                 alt="${photo.title}" 
+                 loading="lazy"
+                 onerror="this.onerror=null;">
               <div class="card-front-overlay">
                 <h4 class="front-title">${photo.title}</h4>
                 <div class="front-sub">
@@ -2912,9 +2965,6 @@
       currentPhotoIdx = (index + PHOTOS.length) % PHOTOS.length;
       const photo = PHOTOS[currentPhotoIdx];
       lightboxImg.src = resolveImgPath(photo.file);
-      lightboxImg.onerror = () => {
-        lightboxImg.src = resolveRemoteFallback(photo.file);
-      };
       lightboxCaption.innerHTML = `<strong>${photo.title}</strong> — ${photo.date}<br><span style="color: #dfb282; font-family: var(--font-handwriting); font-size: 20px;">“${photo.note}”</span>`;
       lightboxModal.classList.add('active');
     }
